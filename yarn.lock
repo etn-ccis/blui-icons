@@ -8571,8 +8571,8 @@ __metadata:
   linkType: hard
 
 "terser@npm:^5.15.0":
-  version: 5.48.0
-  resolution: "terser@npm:5.48.0"
+  version: 5.51.4
+  resolution: "terser@npm:5.51.4"
   dependencies:
     "@jridgewell/source-map": ^0.3.3
     acorn: ^8.15.0
@@ -8580,7 +8580,7 @@ __metadata:
     source-map-support: ~0.5.20
   bin:
     terser: bin/terser
-  checksum: ae4f3216af2c2abf145de7fbc212c0559ae61c66abc97cc63faec49e5da82ca79d551eb69c05717dfbe87c5a3c8960f47b52d26a73f077edf9f2e38b03fdeeef
+  checksum: 725b929724aa8c0f0b67bf441c91297235643b98514c88bf53581917ab3a850ca9de3ef2629a6c7ad6108f34926d7440d8ef48352da8526eecd8be24f4f70cee
   languageName: node
   linkType: hard
 
