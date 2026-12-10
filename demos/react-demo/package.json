@@ -6,7 +6,7 @@
         "@brightlayer-ui/colors": "^4.0.0",
         "@brightlayer-ui/icons": "2.7.0",
         "@brightlayer-ui/icons-mui": "4.4.0",
-        "@brightlayer-ui/icons-svg": "1.19.1-alpha.0",
+        "@brightlayer-ui/icons-svg": "1.19.0",
         "@brightlayer-ui/react-components": "^6.2.0",
         "@brightlayer-ui/react-native-vector-icons": "4.0.0",
         "@brightlayer-ui/react-themes": "^7.0.0",
