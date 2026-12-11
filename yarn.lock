@@ -272,7 +272,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@brightlayer-ui/icons-svg@1.19.0, @brightlayer-ui/icons-svg@^1.11.0, @brightlayer-ui/icons-svg@workspace:packages/svg":
+"@brightlayer-ui/icons-svg@npm:1.19.0, @brightlayer-ui/icons-svg@npm:^1.11.0":
+  version: 1.19.0
+  resolution: "@brightlayer-ui/icons-svg@npm:1.19.0"
+  checksum: 2ea187d25b9b3b6cb260ca8fcf8ab231c23144dc4c4249fcac68bc9d28889fa5c4be4b942e27d04c56011fe7591d31196103f1367c2fef477f7ac2d5546033f0
+  languageName: node
+  linkType: hard
+
+"@brightlayer-ui/icons-svg@workspace:packages/svg":
   version: 0.0.0-use.local
   resolution: "@brightlayer-ui/icons-svg@workspace:packages/svg"
   dependencies:
@@ -359,6 +366,7 @@ __metadata:
     "@types/react-native-vector-icons": ^6.4.12
     cross-env: ^7.0.3
     eslint-config-prettier: ^8.5.0
+    fantasticon: ^4.1.0
     prettier: ^3.2.5
     react: 18.1.0
     react-native-svg: ^15.12.0
