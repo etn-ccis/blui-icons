@@ -257,11 +257,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@brightlayer-ui/icons-mui@4.4.0, @brightlayer-ui/icons-mui@workspace:packages/mui":
+"@brightlayer-ui/icons-mui@npm:4.4.0":
+  version: 4.4.0
+  resolution: "@brightlayer-ui/icons-mui@npm:4.4.0"
+  peerDependencies:
+    "@mui/icons-material": ^7.1.1
+    "@mui/material": ^7.1.1
+  checksum: 504ff594546905c8f4484dc22c51d55a12de305f4e93a184f44430732d06201a194da29df3d47c008dc705548168d79265f07eb73499084a038a5c896c10dda6
+  languageName: node
+  linkType: hard
+
+"@brightlayer-ui/icons-mui@workspace:packages/mui":
   version: 0.0.0-use.local
   resolution: "@brightlayer-ui/icons-mui@workspace:packages/mui"
   dependencies:
-    "@brightlayer-ui/icons-svg": ^1.11.0
+    "@brightlayer-ui/icons-svg": ^1.11.1-alpha.0
     "@svgr/cli": ^6.5.1
     cross-env: ^7.0.3
     rimraf: ^5.0.5
@@ -272,7 +282,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@brightlayer-ui/icons-svg@npm:1.19.0, @brightlayer-ui/icons-svg@npm:^1.11.0":
+"@brightlayer-ui/icons-svg@npm:1.19.0, @brightlayer-ui/icons-svg@npm:^1.11.0, @brightlayer-ui/icons-svg@npm:^1.11.1-alpha.0":
   version: 1.19.0
   resolution: "@brightlayer-ui/icons-svg@npm:1.19.0"
   checksum: 2ea187d25b9b3b6cb260ca8fcf8ab231c23144dc4c4249fcac68bc9d28889fa5c4be4b942e27d04c56011fe7591d31196103f1367c2fef477f7ac2d5546033f0
@@ -355,7 +365,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@brightlayer-ui/react-native-vector-icons@4.0.0, @brightlayer-ui/react-native-vector-icons@workspace:packages/rn-vector":
+"@brightlayer-ui/react-native-vector-icons@npm:4.0.0":
+  version: 4.0.0
+  resolution: "@brightlayer-ui/react-native-vector-icons@npm:4.0.0"
+  dependencies:
+    "@react-native-vector-icons/common": ^12.0.0
+  peerDependencies:
+    react: ">=16.8.1"
+    react-native: ">=0.60.0-rc.0 <1.0.x"
+    react-native-svg: ">=12.0.0"
+    react-native-vector-icons: ^10.2.0
+  checksum: 0feac4c658b205be2917eb0c9e5e2236ce72d32c9a6911786750769b5232b60175a71691872e6ed4a6b2fc0899a30fdb79ebd50a8848295ec42ce712871e8f7c
+  languageName: node
+  linkType: hard
+
+"@brightlayer-ui/react-native-vector-icons@workspace:packages/rn-vector":
   version: 0.0.0-use.local
   resolution: "@brightlayer-ui/react-native-vector-icons@workspace:packages/rn-vector"
   dependencies:
