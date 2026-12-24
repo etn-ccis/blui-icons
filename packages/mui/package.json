@@ -1,6 +1,6 @@
 {
     "name": "@brightlayer-ui/icons-mui",
-    "version": "4.4.0",
+    "version": "4.4.1-alpha.0",
     "description": "Brightlayer UI icons for MUI",
     "main": "./index.js",
     "repository": {
@@ -36,7 +36,7 @@
     "prettier": "@brightlayer-ui/prettier-config",
     "homepage": "https://github.com/etn-ccis/blui-icons/tree/master/mui#brightlayer-ui-icons-for-mui",
     "devDependencies": {
-        "@brightlayer-ui/icons-svg": "^1.11.0",
+        "@brightlayer-ui/icons-svg": "^1.11.1-alpha.0",
         "@svgr/cli": "^6.5.1",
         "cross-env": "^7.0.3",
         "rimraf": "^5.0.5",
