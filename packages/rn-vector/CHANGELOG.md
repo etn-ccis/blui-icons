@@ -1,6 +1,5 @@
 # Changelog
 
-
 ## v4.1.0 (Unreleased)
 
 ### Changed

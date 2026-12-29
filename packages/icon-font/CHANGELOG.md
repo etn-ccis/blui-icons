@@ -6,7 +6,6 @@
 
 - Upgraded the `@brightlayer-ui/icons-svg` dependency.
 
-
 ## v2.7.0 (October 27, 2026)
 
 ### Added
