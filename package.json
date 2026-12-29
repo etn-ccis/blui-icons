@@ -42,6 +42,7 @@
         "node": ">=20.0.0"
     },
     "resolutions": {
+        "@brightlayer-ui/eslint-config/eslint": "^9.39.5",
         "@simple-git/argv-parser": "2.0.1",
         "@xmldom/xmldom": "0.8.15",
         "handlebars": "4.7.10",

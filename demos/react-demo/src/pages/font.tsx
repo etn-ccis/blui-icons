@@ -8,7 +8,7 @@ import meta from '@brightlayer-ui/icons-mui/index.json';
 
 const sorted = meta.icons.sort((a: any, b: any) => (a.filename > b.filename ? 1 : -1));
 
-const styles: { [key: string]: SxProps<Theme> } = {
+const styles: Record<string, SxProps<Theme>> = {
     container: {
         maxWidth: 700,
         margin: 'auto',

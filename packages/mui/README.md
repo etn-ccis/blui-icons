@@ -15,7 +15,7 @@ or
 yarn add @brightlayer-ui/icons-mui
 ```
 
-> **NOTE (Peer Dependencies):** Using this package requires you to have @mui/material and @mui/icons-material defined as dependencies in your project's package.json file.
+> **NOTE (Peer Dependencies):** Using this package requires MUI 9 versions of @mui/material and @mui/icons-material in your project's package.json file.
 
 ## Usage
 

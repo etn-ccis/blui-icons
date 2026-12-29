@@ -1,5 +1,12 @@
 # Changelog
 
+
+## v4.1.0 (Unreleased)
+
+### Changed
+
+- Upgraded the `@brightlayer-ui/icons` dependency.
+
 ## v4.0.0 (October 27, 2026)
 
 ### Added

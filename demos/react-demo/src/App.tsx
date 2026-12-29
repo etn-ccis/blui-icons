@@ -5,7 +5,7 @@ import { MainRouter } from './router/main';
 import { DrawerLayout } from '@brightlayer-ui/react-components';
 import { Routes } from 'react-router-dom';
 
-export const App = (): JSX.Element => {
+export const App = (): React.JSX.Element => {
     const [drawerOpen, setDrawerOpen] = useState(false);
 
     return (
@@ -15,12 +15,7 @@ export const App = (): JSX.Element => {
                 setDrawerOpen,
             }}
         >
-            <DrawerLayout
-                drawer={<NavigationDrawer />}
-                sx={{ height: '100%' }}
-                onResize={undefined}
-                onResizeCapture={undefined}
-            >
+            <DrawerLayout drawer={<NavigationDrawer />} sx={{ height: '100%' }}>
                 <Routes>{MainRouter}</Routes>
             </DrawerLayout>
         </DrawerContext.Provider>

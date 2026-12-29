@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.0.0 (Unreleased)
+
+### Changed
+
+- Upgraded peer dependencies to MUI v9 for `@mui/material` and `@mui/icons-material`.
+- Updated the React demo to support MUI v9 and React 19.
+
 ## v4.4.0 (October 27, 2026)
 
 ### Added
