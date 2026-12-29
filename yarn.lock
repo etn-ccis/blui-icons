@@ -333,7 +333,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@brightlayer-ui/icons@2.7.0, @brightlayer-ui/icons@^2.7.0, @brightlayer-ui/icons@workspace:packages/icon-font":
+"@brightlayer-ui/icons@^2.7.0, @brightlayer-ui/icons@workspace:packages/icon-font":
   version: 0.0.0-use.local
   resolution: "@brightlayer-ui/icons@workspace:packages/icon-font"
   dependencies:
@@ -343,6 +343,13 @@ __metadata:
     rimraf: ^5.0.5
   languageName: unknown
   linkType: soft
+
+"@brightlayer-ui/icons@npm:2.7.0":
+  version: 2.7.0
+  resolution: "@brightlayer-ui/icons@npm:2.7.0"
+  checksum: b318042345e335177d6b9335f4a8c09428d23f5485e2c208b478424ad6e98665c08071938bb172212f03ba39ed243da549aba541cf95605ebb5c7f3ac6bed03f
+  languageName: node
+  linkType: hard
 
 "@brightlayer-ui/material-symbols@workspace:packages/material-symbols":
   version: 0.0.0-use.local
@@ -398,7 +405,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@brightlayer-ui/react-native-vector-icons@4.0.0, @brightlayer-ui/react-native-vector-icons@workspace:packages/rn-vector":
+"@brightlayer-ui/react-native-vector-icons@npm:4.0.0":
+  version: 4.0.0
+  resolution: "@brightlayer-ui/react-native-vector-icons@npm:4.0.0"
+  dependencies:
+    "@react-native-vector-icons/common": ^12.0.0
+  peerDependencies:
+    react: ">=16.8.1"
+    react-native: ">=0.60.0-rc.0 <1.0.x"
+    react-native-svg: ">=12.0.0"
+    react-native-vector-icons: ^10.2.0
+  checksum: 0feac4c658b205be2917eb0c9e5e2236ce72d32c9a6911786750769b5232b60175a71691872e6ed4a6b2fc0899a30fdb79ebd50a8848295ec42ce712871e8f7c
+  languageName: node
+  linkType: hard
+
+"@brightlayer-ui/react-native-vector-icons@workspace:packages/rn-vector":
   version: 0.0.0-use.local
   resolution: "@brightlayer-ui/react-native-vector-icons@workspace:packages/rn-vector"
   dependencies:
