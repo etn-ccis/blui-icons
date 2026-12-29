@@ -16,7 +16,6 @@ const SvgOverlapSlashed = createSvgIcon(
         <g clipPath="url(#overlap_slashed_svg__a)">
             <path d="M9 5a7 7 0 1 0 7 7 7 7 0 0 0-7-7Zm0 12a5 5 0 1 1 5-5 5 5 0 0 1-5 5Z" />
             <path d="M15 5a7 7 0 1 0 7 7 7 7 0 0 0-7-7Zm0 12a5 5 0 1 1 5-5 5 5 0 0 1-5 5Z" />
-            <path fill="none" d="M0 0h24v24H0z" />
         </g>,
         <path data-name="slash-overlay" d="M2.22 2.21.8 3.63l19.6 19.6 1.42-1.42Z" fill="currentColor" />
     ),

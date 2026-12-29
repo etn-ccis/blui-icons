@@ -14,7 +14,6 @@ const SvgTrippedSlashed = createSvgIcon(
             </clipPath>
         </defs>,
         <g clipPath="url(#tripped_slashed_svg__a)">
-            <path fill="none" d="M0 0h24v24H0z" />
             <path d="M23 14v2h-6v-2Zm-9-5.07-1.41-1.42-.7-.7-7.08 7.07-.1.12H1v2h6v-.07l7-7Z" />
         </g>,
         <path data-name="slash-overlay" d="M2.22 2.21.8 3.63l19.6 19.6 1.42-1.42Z" fill="currentColor" />
