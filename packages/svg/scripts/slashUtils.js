@@ -28,7 +28,10 @@ function applySlashMask(svg) {
     result = result
         .replace(/<clipPath\b[^>]*\bid=["']slash-clip["'][^>]*>[\s\S]*?<\/clipPath>/gi, '')
         .replace(/<mask\b[^>]*\bid=["']slash-mask["'][^>]*>[\s\S]*?<\/mask>/gi, '')
-        .replace(/<[^>]+\b(?:data-name=["']slash-(?:overlay|highlight)["']|id=["'](?:slash-clip|slash-mask)["'])[^>]*\/?>/gi, '')
+        .replace(
+            /<[^>]+\b(?:data-name=["']slash-(?:overlay|highlight)["']|id=["'](?:slash-clip|slash-mask)["'])[^>]*\/?>/gi,
+            ''
+        )
         .replace(/\n/g, '')
         .trim();
 
@@ -39,11 +42,16 @@ function applySlashMask(svg) {
     if (!svgOpen) return result;
 
     let inner = svgMatch[1].trim();
-    inner = inner.replace(/<defs\b[^>]*>[\s\S]*?<\/defs>/gi, (defsBlock) => {
-        const defsInner = defsBlock.replace(/^<defs\b[^>]*>/i, '').replace(/<\/defs>$/i, '').trim();
-        result = result.replace(defsBlock, `<defs>${defsInner}</defs>`);
-        return '';
-    }).trim();
+    inner = inner
+        .replace(/<defs\b[^>]*>[\s\S]*?<\/defs>/gi, (defsBlock) => {
+            const defsInner = defsBlock
+                .replace(/^<defs\b[^>]*>/i, '')
+                .replace(/<\/defs>$/i, '')
+                .trim();
+            result = result.replace(defsBlock, `<defs>${defsInner}</defs>`);
+            return '';
+        })
+        .trim();
 
     const currentSvg = result.match(/<svg\b[^>]*>([\s\S]*)<\/svg>/i);
     inner = currentSvg ? currentSvg[1].trim() : inner;
