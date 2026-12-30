@@ -43,48 +43,20 @@ async function main() {
  */
 async function cloneOrPullMaterialDesignIcons() {
     try {
-        await access(TMP_SRC_PATH);
-        try {
-            await access(path.join(TMP_PATH, '.git'));
-            console.log('[GIT] Existing Material Icons checkout found, pulling latest changes');
-            process.chdir(TMP_PATH);
-            try {
-                await exec('git -c http.version=HTTP/1.1 pull --ff-only', {
-                    timeout: 120000,
-                    maxBuffer: 1024 * 1024 * 10,
-                });
-                console.log('[GIT] Pull done');
-            } finally {
-                process.chdir('..');
-            }
-        } catch (_pullError) {
-            console.log('[GIT] Reusing existing Material Icons source directory');
-        }
-        return;
-    } catch (_sourceMissing) {
-        // Continue with a fresh clone.
-    }
-
-    for (let attempt = 1; attempt <= 3; attempt++) {
-        try {
-            console.log(`[GIT] Clone material design icons repository (attempt ${attempt}/3)`);
-            await exec(
-                `git -c http.version=HTTP/1.1 clone --filter=blob:none --sparse --depth 1 https://github.com/google/material-design-icons.git ${TMP_PATH}`,
-                { timeout: 180000, maxBuffer: 1024 * 1024 * 10 }
-            );
-            process.chdir(TMP_PATH);
-            try {
-                await exec('git sparse-checkout set src');
-            } finally {
-                process.chdir('..');
-            }
-            console.log('[GIT] Clone done');
-            return;
-        } catch (cloneError) {
-            await rm(TMP_PATH, { recursive: true, force: true }).catch(() => undefined);
-            if (attempt === 3) throw cloneError;
-            console.log('[GIT] Clone failed; retrying...');
-        }
+        console.log('[GIT] Clone material design icons repository (this can take several minutes)');
+        await exec(`git clone --depth 1 --no-checkout https://github.com/google/material-design-icons.git ${TMP_PATH}`);
+        process.chdir(TMP_PATH);
+        console.log('[GIT] Sparse checkout of ony the "scr" folder');
+        await exec(`git sparse-checkout set src`);
+        await exec(`git checkout`);
+        process.chdir('..');
+        console.log('[GIT] Clone done');
+    } catch (e) {
+        console.log('[GIT] Already cloned so we pull instead');
+        process.chdir(TMP_PATH);
+        await exec('git pull');
+        process.chdir('..');
+        console.log('[GIT] Pull done');
     }
 }
 
@@ -234,9 +206,4 @@ async function createIconsEnums() {
             `}`,
         ].join('\n')
     );
-}
-
-async function access(target) {
-    const { access: fsAccess } = require('node:fs/promises');
-    await fsAccess(target);
 }
