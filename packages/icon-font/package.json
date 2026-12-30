@@ -1,6 +1,6 @@
 {
     "name": "@brightlayer-ui/icons",
-    "version": "2.7.0",
+    "version": "2.8.0",
     "description": "Brightlayer UI Icons",
     "main": "./BrightlayerUIIcons.css",
     "repository": {
@@ -26,7 +26,7 @@
     },
     "homepage": "https://github.com/etn-ccis/blui-icons#readme",
     "devDependencies": {
-        "@brightlayer-ui/icons-svg": "^1.11.0",
+        "@brightlayer-ui/icons-svg": "^1.19.1-alpha.0",
         "cross-env": "^7.0.3",
         "fantasticon": "^4.1.0",
         "rimraf": "^5.0.5"

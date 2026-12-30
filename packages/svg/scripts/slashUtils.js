@@ -2,19 +2,10 @@
 
 'use strict';
 
-const cheerio = require('cheerio');
-
 const DEFAULT_SLASH_COLOR = 'currentColor';
 
-// Diagonal band polygon at 45°, ±1px wide on a 24×24 viewBox.
 const SLASH_PATH = 'M2.22 2.21 L0.80 3.63 L20.40 23.23 L21.82 21.81 Z';
-
-// Transparent gap band: one band-width above the gray slash
-// (+1.42, −1.42 offset on the 24×24 viewBox).
 const GAP_PATH = 'M3.64 0.79 L2.22 2.21 L21.82 21.81 L23.24 20.39 Z';
-
-// Clip area covering both the gap band and the gray slash band.
-// Extended beyond the 24x24 viewBox to prevent endpoint antialias bleed.
 const CLIP_BAND_PATH = 'M-24.36 -27.21 L-27.20 -24.37 L48.40 51.23 L51.24 48.39 Z';
 
 /**
@@ -32,46 +23,51 @@ const CLIP_BAND_PATH = 'M-24.36 -27.21 L-27.20 -24.37 L48.40 51.23 L51.24 48.39 
  * @returns {string} Modified SVG string.
  */
 function applySlashMask(svg) {
-    const $ = cheerio.load(svg, { xmlMode: true, decodeEntities: false });
+    let result = svg;
 
-    // Remove any previous slash overlay and clip path
-    $('[data-name="slash-overlay"]').remove();
-    $('[data-name="slash-highlight"]').remove();
-    $('#slash-clip').remove();
-    $('#slash-mask').remove();
+    result = result
+        .replace(/<clipPath\b[^>]*\bid=["']slash-clip["'][^>]*>[\s\S]*?<\/clipPath>/gi, '')
+        .replace(/<mask\b[^>]*\bid=["']slash-mask["'][^>]*>[\s\S]*?<\/mask>/gi, '')
+        .replace(
+            /<[^>]+\b(?:data-name=["']slash-(?:overlay|highlight)["']|id=["'](?:slash-clip|slash-mask)["'])[^>]*\/?>/gi,
+            ''
+        )
+        .replace(/\n/g, '')
+        .trim();
 
-    const $svg = $('svg');
+    const svgMatch = result.match(/<svg\b[^>]*>([\s\S]*)<\/svg>/i);
+    if (!svgMatch) return result;
 
-    // Ensure <defs> exists
-    if ($svg.children('defs').length === 0) {
-        $svg.prepend('<defs></defs>');
+    const svgOpen = result.match(/<svg\b[^>]*>/i)?.[0];
+    if (!svgOpen) return result;
+
+    let inner = svgMatch[1].trim();
+    inner = inner
+        .replace(/<defs\b[^>]*>[\s\S]*?<\/defs>/gi, (defsBlock) => {
+            const defsInner = defsBlock
+                .replace(/^<defs\b[^>]*>/i, '')
+                .replace(/<\/defs>$/i, '')
+                .trim();
+            result = result.replace(defsBlock, `<defs>${defsInner}</defs>`);
+            return '';
+        })
+        .trim();
+
+    const currentSvg = result.match(/<svg\b[^>]*>([\s\S]*)<\/svg>/i);
+    inner = currentSvg ? currentSvg[1].trim() : inner;
+
+    let defsInner = '';
+    const defsMatch = inner.match(/<defs\b[^>]*>([\s\S]*?)<\/defs>/i);
+    if (defsMatch) {
+        defsInner = defsMatch[1].trim();
+        inner = inner.replace(/<defs\b[^>]*>[\s\S]*?<\/defs>/i, '').trim();
     }
 
-    // Compound path: full 24×24 rect + combined gap+slash band.
-    // With evenodd fill rule the overlapping region becomes a hole,
-    // so the icon is only visible outside both bands.
     const clipD = `M0 0 L24 0 L24 24 L0 24 Z ${CLIP_BAND_PATH}`;
-    $svg.children('defs').append(
-        `<clipPath id="slash-clip">` + `<path d="${clipD}" clip-rule="evenodd" fill-rule="evenodd"/>` + `</clipPath>`
-    );
+    const clip = `<clipPath id="slash-clip"><path d="${clipD}" clip-rule="evenodd" fill-rule="evenodd"/></clipPath>`;
+    const defs = `<defs>${defsInner}${clip}</defs>`;
 
-    // Wrap all non-defs children in a clipped group
-    const $nonDefs = $svg.children().not('defs');
-    const innerHtml = $nonDefs
-        .map((_, el) => $.xml(el))
-        .get()
-        .join('');
-    $nonDefs.remove();
-    $svg.append(`<g clip-path="url(#slash-clip)">${innerHtml}</g>`);
-
-    // Draw the slash on top
-    $svg.append(`<path data-name="slash-overlay" d="${SLASH_PATH}" fill="${DEFAULT_SLASH_COLOR}"/>`);
-
-    // Extract just the <svg>...</svg> element from cheerio output
-    const output = $.xml();
-    const match = output.match(/<svg[\s\S]*<\/svg>/);
-    const result = match ? match[0] : output;
-    return result.replace(/\n/g, '');
+    return `${svgOpen}${defs}<g clip-path="url(#slash-clip)">${inner}</g><path data-name="slash-overlay" d="${SLASH_PATH}" fill="${DEFAULT_SLASH_COLOR}"/></svg>`;
 }
 
 module.exports = { applySlashMask, SLASH_PATH, GAP_PATH, CLIP_BAND_PATH, DEFAULT_SLASH_COLOR };

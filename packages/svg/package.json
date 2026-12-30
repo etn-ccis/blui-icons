@@ -5,8 +5,8 @@
     "main": "index.js",
     "scripts": {
         "build": "yarn clear:svg && yarn copy:from-design && yarn generate:all-slashed && yarn copy:index && yarn generate:sprites",
-        "clear:svg": "rimraf *.svg",
-        "copy:from-design": "copyfiles -f -e \"../../design/old/*.svg\" -e \"../../design/Internal/*.svg\" -e \"../../design/WIP/*.svg\" -e \"../../design/Products/**/*.svg\" \"../../design/Products/*.svg\" ../../design/**/*.svg ../../design/**/**/*.svg .",
+        "clear:svg": "rimraf \"*.svg\"",
+        "copy:from-design": "node ./scripts/copyDesignSvgs.js",
         "generate:sprite": "create-svg-sprite --optimize --input './' --output './' --name 'icons'",
         "generate:sprites": "node ./scripts/generateSprites.js && yarn tsc && rm -rf sprites/index.ts && yarn clear:material",
         "clear:material": "rimraf material-design-icons",
@@ -20,8 +20,6 @@
         "test": "yarn install && ./scripts/svgBuildTest.sh"
     },
     "devDependencies": {
-        "cheerio": "^1.1.2",
-        "copyfiles": "^2.1.0",
         "create-svg-sprite": "^1.0.0",
         "cross-env": "^7.0.3",
         "rimraf": "^5.0.5",
@@ -36,8 +34,7 @@
     "keywords": [
         "icons",
         "brightlayer-ui",
-        "eaton",
-        "svg"
+        "eaton"
     ],
     "author": "Brightlayer UI <brightlayer-ui@eaton.com>",
     "license": "BSD-3-Clause",

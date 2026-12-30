@@ -11,8 +11,7 @@ const SvgBearing = createSvgIcon(
             <circle cx={12} cy={18.5} r={1.5} />
             <circle cx={5.5} cy={12} r={1.5} />
             <circle cx={18.5} cy={12} r={1.5} />
-        </g>,
-        <path fill="none" d="M0 0h24v24H0z" />
+        </g>
     ),
     'SvgBearing'
 );
