@@ -14,7 +14,6 @@ const SvgPieChartTwotone20Slashed = createSvgIcon(
             </clipPath>
         </defs>,
         <g clipPath="url(#pie_chart_twotone_20_slashed_svg__a)">
-            <path fill="none" d="M0 0h24v24H0z" />
             <path d="M12 12 2.49 8.91A9.84 9.84 0 0 1 12 2Z" />
             <path d="M12 12V2A10 10 0 1 1 2 12a9.56 9.56 0 0 1 .49-3.09Z" opacity={0.5} />
         </g>,

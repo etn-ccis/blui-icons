@@ -6,7 +6,6 @@ const lodash = require('lodash');
 const { readFile, readdir, rm, writeFile, mkdir } = require('node:fs/promises');
 const path = require('node:path');
 const SVGSpriter = require('svg-sprite');
-const cheerio = require('cheerio');
 
 const util = require('node:util');
 const exec = util.promisify(require('node:child_process').exec);
@@ -63,7 +62,6 @@ async function cloneOrPullMaterialDesignIcons() {
 
 /**
  * Deduce the name of the svg file by its path:
- *
  *   - If the path start by `packages` it means that the file is from the BLUI library and we can use the file name
  *     (ex: packages\svg\eaton.svg => eaton)
  *
@@ -89,14 +87,6 @@ function getSvgName(file) {
  * We reading two folder:
  *   - . => the brightlayer icons
  *   - ./material-design-icons => the material design icons
- *
- * Ex:
- * toggle: {
- *   check_box_outline_blank: 'material-design-icons/src/toggle/check_box_outline_blank/materialicons/24px.svg',
- *   check_box: 'material-design-icons/src/toggle/check_box/materialicons/24px.svg',
- *   toggle_off: 'toggle_off.svg',
- *   toggle_on: 'toggle_on.svg',
- * },
  *
  * @returns an key-value store object
  */
@@ -192,19 +182,13 @@ async function createIconsEnums() {
 
         types.push(`BluiIcons.${lodash.upperFirst(fileName)}`);
 
-        const $ = await readXmlFile(file);
+        const content = await readFile(file, { encoding: 'utf-8' });
+        const ids = [...content.matchAll(/<symbol\b[^>]*\bid=["']([^"']+)["'][^>]*>/gi)].map((match) => {
+            let camelCaseId = lodash.camelCase(match[1]);
+            if (camelCaseId !== undefined && /^\d/.test(camelCaseId.charAt(0))) camelCaseId = `_${camelCaseId}`;
 
-        const ids = $('symbol')
-            .toArray()
-            .map((element) => {
-                const id = $(element).attr('id');
-                let camelCaseId = lodash.camelCase(id);
-                if (camelCaseId !== undefined && /^\d/.test(camelCaseId.charAt(0))) {
-                    camelCaseId = `_${camelCaseId}`;
-                }
-
-                return ` ${lodash.upperFirst(camelCaseId)} = '${fileName}${extension}#${id}',`;
-            });
+            return ` ${lodash.upperFirst(camelCaseId)} = '${fileName}${extension}#${match[1]}',`;
+        });
 
         const uniqueIds = lodash.uniq(ids);
 
@@ -222,14 +206,4 @@ async function createIconsEnums() {
             `}`,
         ].join('\n')
     );
-}
-
-/**
- * Read an xml file using cheerio library (https://cheerio.js.org/).
- * @param string filePath
- * @returns
- */
-async function readXmlFile(filePath) {
-    const content = await readFile(filePath, { encoding: 'utf-8' });
-    return cheerio.load(content, { xmlMode: true, decodeEntities: false });
 }

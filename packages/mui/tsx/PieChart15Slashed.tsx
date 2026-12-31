@@ -14,9 +14,7 @@ const SvgPieChart15Slashed = createSvgIcon(
             </clipPath>
         </defs>,
         <g clipPath="url(#pie_chart_15_slashed_svg__a)">
-            <path fill="none" d="M0 0h24v24H0z" />
             <path d="M12 4a8 8 0 1 1-8 8 8 8 0 0 1 8-8m0-2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z" />
-            <path fill="none" d="M0 0h24v24H0z" />
             <path d="M12 12 3.91 6.12A9.71 9.71 0 0 1 12 2Z" />
         </g>,
         <path data-name="slash-overlay" d="M2.22 2.21.8 3.63l19.6 19.6 1.42-1.42Z" fill="currentColor" />

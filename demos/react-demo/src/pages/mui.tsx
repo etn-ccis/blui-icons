@@ -7,7 +7,7 @@ import meta from '@brightlayer-ui/icons-mui/index.json';
 
 const sorted = meta.icons.sort((a: any, b: any) => (a.filename > b.filename ? 1 : -1));
 
-const styles: { [key: string]: SxProps<Theme> } = {
+const styles: Record<string, SxProps<Theme>> = {
     container: {
         maxWidth: 700,
         margin: 'auto',
@@ -37,9 +37,10 @@ const toPascalCase = (value: string): string =>
         .join('');
 
 const resolveIconComponent = (icon: any): React.ElementType<{ sx?: SxProps<Theme> }> | undefined => {
-    const iconMap = Icons as Record<string, React.ElementType<{ sx?: SxProps<Theme> }>>;
+    // Metadata contains icon names, not helper exports such as SlashedSvgIcon.
+    const iconMap = Icons as unknown as Record<string, React.ElementType<{ sx?: SxProps<Theme> }>>;
     const byFilename = toPascalCase(icon.filename.replace('.svg', ''));
-    const byName = toPascalCase(icon.name || '');
+    const byName = toPascalCase(icon.name ?? '');
     return iconMap[byFilename] || iconMap[byName];
 };
 

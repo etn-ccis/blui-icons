@@ -70,7 +70,7 @@ const runtimeSlashDemos: Array<{ label: string; src: string }> = [
     { label: 'theme_light_dark.svg', src: ThemeLightDark },
 ];
 
-const slashedSvgModules = import.meta.glob('../../../../packages/svg/*_slashed.svg', {
+const slashedSvgModules = import.meta.glob<string>('../../../../packages/svg/*_slashed.svg', {
     eager: true,
     import: 'default',
 });
@@ -78,13 +78,13 @@ const slashedSvgModules = import.meta.glob('../../../../packages/svg/*_slashed.s
 const allGeneratedSlashedIcons = Object.entries(slashedSvgModules)
     .map(([filePath, src]) => ({
         src,
-        filename: filePath.split('/').pop() || filePath,
+        filename: filePath.split('/').pop() ?? filePath,
     }))
     .sort((a, b) => (a.filename > b.filename ? 1 : -1));
 
 const sorted = svgIcons.sort((a: any, b: any) => (a.filename > b.filename ? 1 : -1));
 
-const styles: { [key: string]: SxProps<Theme> } = {
+const styles: Record<string, SxProps<Theme>> = {
     container: {
         maxWidth: 700,
         margin: 'auto',
@@ -104,6 +104,8 @@ const styles: { [key: string]: SxProps<Theme> } = {
     iconName: {
         wordBreak: 'break-all',
         textAlign: 'center',
+        display: 'block',
+        mt: 1,
     },
     comparisonRow: {
         display: 'flex',
@@ -143,7 +145,7 @@ export const SvgPage: React.FC = () => (
                     <Grid size={2} key={filename} sx={styles.gridItem}>
                         <Box sx={styles.iconWrapper}>
                             <img src={src} width={48} height={48} alt={filename} />
-                            <Typography variant="caption" sx={styles.iconName} display="block" mt={1}>
+                            <Typography variant="caption" sx={styles.iconName}>
                                 {filename}
                             </Typography>
                         </Box>
@@ -181,7 +183,7 @@ export const SvgPage: React.FC = () => (
                                 </Typography>
                             </Box>
                         </Box>
-                        <Typography variant="caption" sx={styles.iconName} display="block" mt={1}>
+                        <Typography variant="caption" sx={styles.iconName}>
                             {label}
                         </Typography>
                     </Grid>
