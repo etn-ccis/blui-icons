@@ -267,7 +267,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@brightlayer-ui/icons-mui@5.0.0-alpha.0, @brightlayer-ui/icons-mui@workspace:packages/mui":
+"@brightlayer-ui/icons-mui@5.0.0-alpha.1, @brightlayer-ui/icons-mui@workspace:packages/mui":
   version: 0.0.0-use.local
   resolution: "@brightlayer-ui/icons-mui@workspace:packages/mui"
   dependencies:
@@ -3645,13 +3645,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"entities@npm:^9.0.0":
-  version: 9.0.0
-  resolution: "entities@npm:9.0.0"
-  checksum: 7caf889aa43daaa4cc34c09d3f7cb07bdf62b0eb80f607f913209cb6608dd860799225d6656b7f533ca1f1e80cdca9eb87a2ce4a6886cffb617c160961b52753
-  languageName: node
-  linkType: hard
-
 "env-paths@npm:^2.2.0":
   version: 2.2.1
   resolution: "env-paths@npm:2.2.1"
@@ -6641,13 +6634,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"plist@npm:5.0.1":
-  version: 5.0.1
-  resolution: "plist@npm:5.0.1"
+"plist@npm:^3.1.0":
+  version: 3.1.1
+  resolution: "plist@npm:3.1.1"
   dependencies:
     "@xmldom/xmldom": ^0.9.10
+    base64-js: ^1.5.1
     xmlbuilder: ^15.1.1
-  checksum: d25d8a361caed7620e31e5ec6fe40edf17df392c08f24a00f0a9f43b937547e963da77495ca1fb759762c9e9578ee916a11b49948881d9473947f80514ef7542
+  checksum: 775b2befb6df97b145193e5c241dc63929c58c89673eebc51e06b4b5b3403d15d921140278644ddf6f51a6936d46450d35903a84fc4cba071c46d9c33141817d
   languageName: node
   linkType: hard
 
@@ -6813,7 +6807,7 @@ __metadata:
     "@brightlayer-ui/colors": ^3.3.0
     "@brightlayer-ui/eslint-config": ^4.0.1
     "@brightlayer-ui/icons": 2.7.0
-    "@brightlayer-ui/icons-mui": 5.0.0-alpha.0
+    "@brightlayer-ui/icons-mui": 5.0.0-alpha.1
     "@brightlayer-ui/icons-svg": 1.19.1-alpha.0
     "@brightlayer-ui/prettier-config": ^1.0.3
     "@brightlayer-ui/react-components": ^9.0.0-alpha.0
